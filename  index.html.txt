@@ -1,0 +1,143 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abra Ethos | Ethereum Staking</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #0b0e11; color: white; font-family: sans-serif; }
+        .hero-gradient { background: linear-gradient(135deg, #1e222d 0%, #0b0e11 100%); }
+        .accent-color { color: #f0b90b; } 
+        .btn-primary { background-color: #f0b90b; color: black; font-weight: bold; transition: 0.3s; }
+        .btn-primary:hover { background-color: #d9a508; transform: translateY(-2px); }
+        input, select, textarea { background: #1e2329; border: 1px solid #474d57; color: white; padding: 12px; border-radius: 8px; width: 100%; margin-bottom: 15px; }
+        .faq-box, .about-box { background: #161a1e; border: 1px solid #2d3139; padding: 25px; border-radius: 12px; margin-bottom: 20px; text-align: left; }
+        .warning-box { border: 1px solid #f0b90b; background: rgba(240, 185, 11, 0.05); padding: 15px; border-radius: 8px; margin-bottom: 20px; font-size: 0.85rem; color: #f0b90b; }
+    </style>
+</head>
+<body>
+
+    <nav class="flex justify-between items-center p-6 max-w-7xl mx-auto">
+        <div class="text-2xl font-bold tracking-wider accent-color uppercase">Abra Ethos</div>
+        <a href="https://t.me/abraethos" class="btn-primary px-6 py-2 rounded-full text-sm">COMMUNITY</a>
+    </nav>
+
+    <header class="hero-gradient py-12 px-6 text-center">
+        <h1 class="text-4xl md:text-6xl font-extrabold mb-4 uppercase">Invest with <span class="accent-color">Abra Ethos</span></h1>
+        
+        <div class="max-w-md mx-auto bg-[#1e2329] p-8 rounded-2xl border border-yellow-500 shadow-2xl text-left mb-10">
+            <h3 class="text-xl font-bold mb-6 uppercase accent-color text-center">Investor Registration</h3>
+            
+            <div class="warning-box text-center">
+                <strong>Minimum Stake:</strong> 0.022 ETH
+            </div>
+
+            <form action="https://formsubmit.co/ellachidimma95@gmail.com" method="POST" onsubmit="return validateForm()">
+                <input type="text" name="name" placeholder="Full Name" required>
+
+                <select name="tier" id="tierSelect" onchange="calculateProfit()">
+                    <option value="0.025">Bronze (2.5% - 2 Days)</option>
+                    <option value="0.040">Silver (4.0% - 5 Days)</option>
+                    <option value="0.065">Gold (6.5% - 7 Days)</option>
+                </select>
+
+                <input type="number" name="amount" id="ethAmount" step="0.001" min="0.022" placeholder="Amount (ETH)" oninput="calculateProfit()" required>
+
+                <select name="payout_currency" id="currencySelect" onchange="togglePayoutFields()">
+                    <option value="ETH">Ethereum (ETH)</option>
+                    <option value="BANK">Local Bank Transfer</option>
+                    <option value="USD">US Dollar ($)</option>
+                </select>
+
+                <div id="payoutDetails" style="display:none;">
+                    <textarea name="payout_info" placeholder="Bank Name, Account Number, and Full Name"></textarea>
+                </div>
+
+                <div id="cryptoDetails">
+                    <input type="text" name="payout_address" id="payoutAddress" placeholder="Your ETH Payout Address">
+                </div>
+
+                <div class="mt-4 p-4 bg-black rounded-lg border border-gray-800 mb-6 text-center">
+                    <span class="text-gray-400 text-sm uppercase font-bold">Estimated Profit:</span>
+                    <span id="profitUSD" class="text-2xl font-bold accent-color block">$0.00</span>
+                    <span id="profitETH" class="text-xs text-gray-500 block">0.0000 ETH</span>
+                </div>
+
+                <button type="submit" class="btn-primary block w-full py-4 rounded-lg text-center uppercase tracking-widest">Register Investment</button>
+            </form>
+        </div>
+
+        <div class="max-w-2xl mx-auto mt-12 mb-12">
+            <h2 class="text-3xl font-bold mb-8 uppercase accent-color">About Abra Ethos</h2>
+            <div class="about-box">
+                <p class="text-gray-300 leading-relaxed">
+                    <strong>Abra Ethos</strong> is a premier Ethereum staking platform dedicated to helping investors maximize their digital assets through transparent, high-yield protocols. 
+                </p>
+                <p class="text-gray-300 mt-4 leading-relaxed">
+                    Our mission is to provide an accessible and secure bridge between traditional finance and the crypto economy. Whether you prefer returns in Ethereum, USD, or local bank transfers, we ensure a seamless payout experience.
+                </p>
+            </div>
+        </div>
+
+        <div class="max-w-2xl mx-auto mt-12 mb-12">
+            <h2 class="text-3xl font-bold mb-8 uppercase accent-color">F.A.Q</h2>
+            <div class="faq-box">
+                <p class="font-bold text-yellow-500 mb-2">How long does staking take?</p>
+                <p class="text-sm text-gray-400">Bronze takes 2 days, Silver takes 5 days, and Gold takes 7 days.</p>
+            </div>
+            <div class="faq-box">
+                <p class="font-bold text-yellow-500 mb-2">Can I withdraw in my local currency?</p>
+                <p class="text-sm text-gray-400">Yes, we support local bank transfers and USD platforms. Select your preference in the payout menu.</p>
+            </div>
+            <div class="faq-box">
+                <p class="font-bold text-yellow-500 mb-2">How is my profit calculated?</p>
+                <p class="text-sm text-gray-400">Profits are based on the tier percentage of your initial ETH stake, calculated at the market rate upon completion.</p>
+            </div>
+        </div>
+
+        <div class="max-w-md mx-auto bg-[#161a1e] p-6 rounded-2xl border border-gray-700 text-center">
+            <h4 class="text-xs font-bold uppercase text-gray-400 mb-3">Official Deposit Address (ERC-20)</h4>
+            <p class="text-xs break-all bg-black p-4 rounded border border-gray-800 text-yellow-500 font-mono">
+                0x0394D264D632e46983cdE9a6C7cB6Ee517Cf37BF
+            </p>
+        </div>
+    </header>
+
+    <footer class="py-8 text-center text-gray-500 text-sm">
+        &copy; 2026 Abra Ethos | Support: ellachidimma95@gmail.com
+    </footer>
+
+    <script>
+        let ethPrice = 0;
+        fetch('https://api.binance.com/api/v3/ticker/price?symbol=ETHUSDT')
+            .then(res => res.json()).then(data => { ethPrice = parseFloat(data.price); });
+
+        function calculateProfit() {
+            const amount = parseFloat(document.getElementById('ethAmount').value);
+            const rate = parseFloat(document.getElementById('tierSelect').value);
+            if (amount >= 0.022 && ethPrice > 0) {
+                const pETH = amount * rate;
+                document.getElementById('profitETH').innerText = pETH.toFixed(4) + " ETH";
+                document.getElementById('profitUSD').innerText = "$" + (pETH * ethPrice).toLocaleString(undefined, {minimumFractionDigits: 2});
+            }
+        }
+
+        function togglePayoutFields() {
+            const currency = document.getElementById('currencySelect').value;
+            document.getElementById('payoutDetails').style.display = (currency === 'BANK' || currency === 'USD') ? 'block' : 'none';
+            document.getElementById('cryptoDetails').style.display = (currency === 'ETH') ? 'block' : 'none';
+        }
+
+        function validateForm() {
+            const currency = document.getElementById('currencySelect').value;
+            const address = document.getElementById('payoutAddress').value;
+            if (currency === 'ETH' && (!address || !address.startsWith('0x'))) {
+                alert("Please enter a valid ETH address.");
+                return false;
+            }
+            return true;
+        }
+    </script>
+</body>
+</html>
